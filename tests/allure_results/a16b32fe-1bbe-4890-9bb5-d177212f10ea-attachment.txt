@@ -1,0 +1,2 @@
+Deleting order with track: 370288
+Delete response: 400 - {'code': 400, 'message': 'Недостаточно данных для поиска'}

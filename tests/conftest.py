@@ -37,13 +37,24 @@ def courier_data():
     courier_data = courier.get_user_data()
     yield courier_data
    
-@pytest.fixture( params=[
+@pytest.fixture(params=[
     {"login": "login", "password": "", "firstName": "firstName"},        # Пустой пароль
     {"login": "", "password": "valid_password123!", "firstName": "Ivan"}, # Пустой логин
+    {"login": "", "password":"", "firstName":"Sasha"},
     ])
 def invalid_courier_data(request):
     """Фикстура с невалидными данными для негативных тестов"""
     return request.param
+
+@pytest.fixture(autouse=True)
+def cleanup_courier(request):
+    courier_id = None
+    def teardown():
+        if courier_id:
+            print(f"Deleting courier with ID: {courier_id}")
+            requests.delete(Urls.courier_delete, params={"id": courier_id})
+    request.addfinalizer(teardown)
+    return courier_id
 
 @pytest.fixture
 def courier_without_name():
@@ -53,4 +64,16 @@ def courier_without_name():
         "login": unique_login,
         "password": "password123!"
     }
+
+@pytest.fixture
+def delete_order_after_test():
+    track_numbers = []  
+    def _delete_order(track):
+        track_numbers.append(track)
+    yield _delete_order
+    for track in track_numbers:
+        print(f"Deleting order with track: {track}")
+        response = requests.put(Urls.delete_order, json={"track": track})
+        print(f"Delete response: {response.status_code} - {response.json()}")
+
 
