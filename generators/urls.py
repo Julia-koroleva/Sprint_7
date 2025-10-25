@@ -1,0 +1,12 @@
+class Urls():
+    main_site = "https://qa-scooter.praktikum-services.ru"
+    courier_login = f"{main_site}/api/v1/courier/login"
+    courier_create = f"{main_site}/api/v1/courier"
+    courier_delete = f"{main_site}/api/v1/courier/"
+    courier_get_orders = f"{main_site}/api/v1/courier/"
+    make_order = f"{main_site}/api/v1/orders/finish/"
+    delete_order = f"{main_site}/api/v1/orders/cancel"
+    get_orderlist = f"{main_site}/api/v1/orders"
+    getorder_by_track = f"{main_site}/api/v1/orders/track"
+    accept_order = f"{main_site}/api/v1/orders/accept/"
+    create_order = f"{main_site}/api/v1/orders"
